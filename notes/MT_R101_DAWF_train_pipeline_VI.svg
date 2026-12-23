@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1290" width="1560" height="1290" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="1560" height="1290" fill="white"/>
+<text x="780" y="34" font-size="22" text-anchor="middle" fill="#222" font-weight="bold">Train DAWF và đối chứng τ = 0,80 trên baseline B (mean-teacher DeepLabV3+/R101, OEM)</text>
+<text x="780" y="58" font-size="14" text-anchor="middle" fill="#555">Viền cam + MỚI = phần thêm vào B; còn lại giữ nguyên spec B. Nhãn đen T1–T13 = mã kiểm thử, đáp số trong MT_R101_DAWF_train-vi-du-nho.md. Không có DA.</text>
+<text x="30" y="92" font-size="15" text-anchor="start" fill="#3b6db3" font-weight="bold">① ẢNH CÓ NHÃN: student học như B; teacher forward thêm để ước lượng ngưỡng t*</text>
+<rect x="30" y="112" width="200" height="85" rx="8" fill="#e8f0fb" stroke="#3b6db3" stroke-width="1.6"/>
+<text x="130.0" y="141.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Ảnh có nhãn x_l</text>
+<text x="130.0" y="159.0" font-size="13" text-anchor="middle" fill="#222">weak aug, crop 512</text>
+<text x="130.0" y="177.0" font-size="13" text-anchor="middle" fill="#222">+ GT y_l</text>
+<rect x="270" y="112" width="190" height="85" rx="8" fill="#e8f0fb" stroke="#3b6db3" stroke-width="1.6"/>
+<text x="365.0" y="150.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Student f_θ</text>
+<text x="365.0" y="168.0" font-size="13" text-anchor="middle" fill="#222">(có gradient)</text>
+<rect x="500" y="112" width="215" height="85" rx="8" fill="#f2ebfa" stroke="#7a4fb3" stroke-width="1.6"/>
+<text x="607.5" y="150.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">L_sup = CE(p_l, y_l)</text>
+<text x="607.5" y="168.0" font-size="13" text-anchor="middle" fill="#222">bỏ 255 (như B)</text>
+<polyline points="230,154 270,154" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="460,154 500,154" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="270" y="240" width="190" height="95" rx="8" fill="#fff1e0" stroke="#d27a12" stroke-width="2.4"/>
+<text x="365.0" y="265.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Teacher f_θ'</text>
+<text x="365.0" y="283.0" font-size="13" text-anchor="middle" fill="#222">eval(), no_grad</text>
+<text x="365.0" y="301.0" font-size="13" text-anchor="middle" fill="#222">cùng crop x_l</text>
+<text x="365.0" y="319.0" font-size="13" text-anchor="middle" fill="#222">softmax fp32 → ŷ, κ</text>
+<rect x="414" y="230" width="44" height="18" rx="9" fill="#d27a12"/>
+<text x="436" y="243" font-size="11" text-anchor="middle" fill="white" font-weight="bold">MỚI</text>
+<rect x="278" y="229" width="38" height="20" rx="4" fill="#222"/>
+<text x="297.0" y="244" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T10</text>
+<polyline points="130,197 130,287 270,287" fill="none" stroke="#3b6db3" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="500" y="240" width="215" height="95" rx="8" fill="#fff1e0" stroke="#d27a12" stroke-width="2.4"/>
+<text x="607.5" y="265.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Tách pixel theo GT</text>
+<text x="607.5" y="283.0" font-size="13" text-anchor="middle" fill="#222">ŷ = y → κ⁺</text>
+<text x="607.5" y="301.0" font-size="13" text-anchor="middle" fill="#222">ŷ ≠ y → κ⁻</text>
+<text x="607.5" y="319.0" font-size="13" text-anchor="middle" fill="#222">bỏ GT = 255</text>
+<rect x="669" y="230" width="44" height="18" rx="9" fill="#d27a12"/>
+<text x="691" y="243" font-size="11" text-anchor="middle" fill="white" font-weight="bold">MỚI</text>
+<rect x="508" y="229" width="30" height="20" rx="4" fill="#222"/>
+<text x="523.0" y="244" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T1</text>
+<rect x="755" y="240" width="235" height="95" rx="8" fill="#fff1e0" stroke="#d27a12" stroke-width="2.4"/>
+<text x="872.5" y="265.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Gộp 2 GPU</text>
+<text x="872.5" y="283.0" font-size="13" text-anchor="middle" fill="#222">cộng (n, Σκ, Σκ²) ở fp64</text>
+<text x="872.5" y="301.0" font-size="13" text-anchor="middle" fill="#222">rồi mới tính μ̂, σ̂² (n − 1)</text>
+<text x="872.5" y="319.0" font-size="13" text-anchor="middle" fill="#222">n &lt; 10 → không cập nhật</text>
+<rect x="944" y="230" width="44" height="18" rx="9" fill="#d27a12"/>
+<text x="966" y="243" font-size="11" text-anchor="middle" fill="white" font-weight="bold">MỚI</text>
+<rect x="763" y="229" width="30" height="20" rx="4" fill="#222"/>
+<text x="778.0" y="244" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T2</text>
+<rect x="1030" y="240" width="215" height="95" rx="8" fill="#fff1e0" stroke="#d27a12" stroke-width="2.4"/>
+<text x="1137.5" y="274.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">EMA 0,99 trên μ và σ²</text>
+<text x="1137.5" y="292.0" font-size="13" text-anchor="middle" fill="#222">khởi tạo μ = 1/8, σ² = 0,5</text>
+<text x="1137.5" y="310.0" font-size="13" text-anchor="middle" fill="#222">lưu trong last.pth</text>
+<rect x="1199" y="230" width="44" height="18" rx="9" fill="#d27a12"/>
+<text x="1221" y="243" font-size="11" text-anchor="middle" fill="white" font-weight="bold">MỚI</text>
+<rect x="1038" y="229" width="86" height="20" rx="4" fill="#222"/>
+<text x="1081.0" y="244" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T3 T5 T11</text>
+<rect x="1285" y="240" width="245" height="95" rx="8" fill="#fff1e0" stroke="#d27a12" stroke-width="2.4"/>
+<text x="1407.5" y="265.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">t* = giao điểm g⁺, g⁻</text>
+<text x="1407.5" y="283.0" font-size="13" text-anchor="middle" fill="#222">dạng ổn định khi A ≈ 0</text>
+<text x="1407.5" y="301.0" font-size="13" text-anchor="middle" fill="#222">kẹp [1/8, 1]</text>
+<text x="1407.5" y="319.0" font-size="13" text-anchor="middle" fill="#222">Δ ≤ 0 → giữ t* cũ</text>
+<rect x="1484" y="230" width="44" height="18" rx="9" fill="#d27a12"/>
+<text x="1506" y="243" font-size="11" text-anchor="middle" fill="white" font-weight="bold">MỚI</text>
+<rect x="1293" y="229" width="30" height="20" rx="4" fill="#222"/>
+<text x="1308.0" y="244" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T4</text>
+<polyline points="460,287 500,287" fill="none" stroke="#d27a12" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="715,287 755,287" fill="none" stroke="#d27a12" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="990,287 1030,287" fill="none" stroke="#d27a12" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="1245,287 1285,287" fill="none" stroke="#d27a12" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="755" y="112" width="775" height="85" rx="8" fill="#f4f4f4" stroke="#888" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="1142.5" y="141.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Khởi động: biết trước, không phải lỗi</text>
+<text x="1142.5" y="159.0" font-size="13" text-anchor="middle" fill="#222">t* rơi từ 0,95 xuống khoảng 0,15 ở iteration đầu, rồi tăng: 50 → 0,37; 100 → 0,50; 200 → 0,63; 500 → 0,70</text>
+<text x="1142.5" y="177.0" font-size="13" text-anchor="middle" fill="#222">(mô phỏng với thống kê của B ở 2k). λ_u đang tăng dần trong 504 iteration này.</text>
+<rect x="763" y="101" width="30" height="20" rx="4" fill="#222"/>
+<text x="778.0" y="116" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T5</text>
+<text x="30" y="392" font-size="15" text-anchor="start" fill="#3c8a4f" font-weight="bold">② ẢNH KHÔNG NHÃN: teacher sinh nhãn giả, chỉ quy tắc trọng số thay đổi</text>
+<rect x="30" y="412" width="200" height="95" rx="8" fill="#e9f6ec" stroke="#3c8a4f" stroke-width="1.6"/>
+<text x="130.0" y="446.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Ảnh không nhãn x_u</text>
+<text x="130.0" y="464.0" font-size="13" text-anchor="middle" fill="#222">weak aug</text>
+<text x="130.0" y="482.0" font-size="13" text-anchor="middle" fill="#222">+ mặt nạ padding</text>
+<rect x="270" y="412" width="190" height="95" rx="8" fill="#e9f6ec" stroke="#3c8a4f" stroke-width="1.6"/>
+<text x="365.0" y="446.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Teacher f_θ'</text>
+<text x="365.0" y="464.0" font-size="13" text-anchor="middle" fill="#222">eval(), no_grad</text>
+<text x="365.0" y="482.0" font-size="13" text-anchor="middle" fill="#222">(như B)</text>
+<rect x="500" y="412" width="215" height="95" rx="8" fill="#e9f6ec" stroke="#3c8a4f" stroke-width="1.6"/>
+<text x="607.5" y="446.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">ŷ = argmax p</text>
+<text x="607.5" y="464.0" font-size="13" text-anchor="middle" fill="#222">κ = max p</text>
+<text x="607.5" y="482.0" font-size="13" text-anchor="middle" fill="#222">(như B, không DA)</text>
+<rect x="755" y="412" width="235" height="95" rx="8" fill="#e9f6ec" stroke="#3c8a4f" stroke-width="1.6"/>
+<text x="872.5" y="446.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">CutMix (p = 1)</text>
+<text x="872.5" y="464.0" font-size="13" text-anchor="middle" fill="#222">cùng hộp lên ảnh strong,</text>
+<text x="872.5" y="482.0" font-size="13" text-anchor="middle" fill="#222">ŷ, κ, padding (như B)</text>
+<rect x="763" y="401" width="30" height="20" rx="4" fill="#222"/>
+<text x="778.0" y="416" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T6</text>
+<polyline points="230,459 270,459" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="460,459 500,459" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="715,459 755,459" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1030" y="412" width="500" height="190" rx="8" fill="#fff1e0" stroke="#d27a12" stroke-width="2.4"/>
+<text x="1280.0" y="457.5" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">weight_fn: chọn bằng WEIGHT_RULE</text>
+<text x="1280.0" y="475.5" font-size="13" text-anchor="middle" fill="#222"></text>
+<text x="1280.0" y="493.5" font-size="13" text-anchor="middle" fill="#222">fixed, TAU = 0,95   →   w = 1[κ ≥ 0,95]   (B, chỉ để hồi quy)</text>
+<text x="1280.0" y="511.5" font-size="13" text-anchor="middle" fill="#222">fixed, TAU = 0,80   →   w = 1[κ ≥ 0,80]   (run TAU080)</text>
+<text x="1280.0" y="529.5" font-size="13" text-anchor="middle" fill="#222">dawf   →   w = 1[κ ≥ t*]   (run DAWF)</text>
+<text x="1280.0" y="547.5" font-size="13" text-anchor="middle" fill="#222"></text>
+<text x="1280.0" y="565.5" font-size="13" text-anchor="middle" fill="#222">padding: w = 0.   Không nhận GT.</text>
+<rect x="1484" y="402" width="44" height="18" rx="9" fill="#d27a12"/>
+<text x="1506" y="415" font-size="11" text-anchor="middle" fill="white" font-weight="bold">MỚI</text>
+<rect x="1038" y="401" width="62" height="20" rx="4" fill="#222"/>
+<text x="1069.0" y="416" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T7 T12</text>
+<polyline points="990,459 1030,459" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="1407,335 1407,412" fill="none" stroke="#d27a12" stroke-width="1.8" marker-end="url(#ah)" stroke-dasharray="6,4"/>
+<text x="1397" y="366" font-size="12.5" text-anchor="end" fill="#d27a12" font-style="italic">t* cùng iteration: dawf dùng,</text>
+<text x="1397" y="383" font-size="12.5" text-anchor="end" fill="#d27a12" font-style="italic">fixed chỉ ghi log</text>
+<text x="30" y="652" font-size="15" text-anchor="start" fill="#7a4fb3" font-weight="bold">③ STUDENT HỌC VIEW STRONG, cập nhật như B</text>
+<rect x="30" y="672" width="200" height="95" rx="8" fill="#f2ebfa" stroke="#7a4fb3" stroke-width="1.6"/>
+<text x="130.0" y="697.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">View strong</text>
+<text x="130.0" y="715.0" font-size="13" text-anchor="middle" fill="#222">ColorJitter, Grayscale,</text>
+<text x="130.0" y="733.0" font-size="13" text-anchor="middle" fill="#222">blur, CutMix</text>
+<text x="130.0" y="751.0" font-size="13" text-anchor="middle" fill="#222">(từ cùng crop weak)</text>
+<rect x="270" y="672" width="190" height="95" rx="8" fill="#f2ebfa" stroke="#7a4fb3" stroke-width="1.6"/>
+<text x="365.0" y="715.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Student f_θ</text>
+<text x="365.0" y="733.0" font-size="13" text-anchor="middle" fill="#222">→ p^s</text>
+<rect x="500" y="672" width="290" height="95" rx="8" fill="#f2ebfa" stroke="#7a4fb3" stroke-width="1.6"/>
+<text x="645.0" y="706.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">L_u = (1/|Ω|) Σ w · CE(p^s, ŷ)</text>
+<text x="645.0" y="724.0" font-size="13" text-anchor="middle" fill="#222">|Ω| = pixel không phải padding</text>
+<text x="645.0" y="742.0" font-size="13" text-anchor="middle" fill="#222">KHÔNG chia Σw</text>
+<rect x="508" y="661" width="30" height="20" rx="4" fill="#222"/>
+<text x="523.0" y="676" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T8</text>
+<rect x="830" y="672" width="290" height="95" rx="8" fill="#f2ebfa" stroke="#7a4fb3" stroke-width="1.6"/>
+<text x="975.0" y="706.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">L = L_sup + λ_u(t) · L_u</text>
+<text x="975.0" y="724.0" font-size="13" text-anchor="middle" fill="#222">λ_u = 1, ramp 504 iteration</text>
+<text x="975.0" y="742.0" font-size="13" text-anchor="middle" fill="#222">→ SGD như B</text>
+<rect x="838" y="661" width="30" height="20" rx="4" fill="#222"/>
+<text x="853.0" y="676" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T8</text>
+<rect x="1160" y="672" width="370" height="95" rx="8" fill="#f4f4f4" stroke="#888" stroke-width="1.6"/>
+<text x="1345.0" y="706.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">EMA teacher</text>
+<text x="1345.0" y="724.0" font-size="13" text-anchor="middle" fill="#222">θ' ← a·θ' + (1 − a)·θ,  a = min(1 − 1/(t+1), 0,99)</text>
+<text x="1345.0" y="742.0" font-size="13" text-anchor="middle" fill="#222">dùng cho ① ② ở iteration sau</text>
+<rect x="1168" y="661" width="30" height="20" rx="4" fill="#222"/>
+<text x="1183.0" y="676" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T9</text>
+<polyline points="230,719 270,719" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="460,719 500,719" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="790,719 830,719" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="1120,719 1160,719" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="1280,602 1280,635 645,635 645,672" fill="none" stroke="#3c8a4f" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="860" y="628" font-size="12.5" text-anchor="start" fill="#3c8a4f" font-style="italic">ŷ (sau CutMix) và w</text>
+<text x="30" y="817" font-size="15" text-anchor="start" fill="#777" font-weight="bold">④ CHẨN ĐOÁN: mỗi 500 iteration, không gradient, không vào loss, không đổi thứ tự dữ liệu</text>
+<rect x="30" y="837" width="300" height="110" rx="8" fill="#f4f4f4" stroke="#888" stroke-width="2.4" stroke-dasharray="7,4"/>
+<text x="180.0" y="869.5" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Tập probe cố định</text>
+<text x="180.0" y="887.5" font-size="13" text-anchor="middle" fill="#222">50 ảnh đầu của design.txt</text>
+<text x="180.0" y="905.5" font-size="13" text-anchor="middle" fill="#222">ảnh nguyên, lưới 4i+2</text>
+<text x="180.0" y="923.5" font-size="13" text-anchor="middle" fill="#222">GT CHỈ để ghi log</text>
+<rect x="284" y="827" width="44" height="18" rx="9" fill="#d27a12"/>
+<text x="306" y="840" font-size="11" text-anchor="middle" fill="white" font-weight="bold">MỚI</text>
+<rect x="370" y="837" width="220" height="110" rx="8" fill="#f4f4f4" stroke="#888" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="480.0" y="878.5" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Teacher hiện tại</text>
+<text x="480.0" y="896.5" font-size="13" text-anchor="middle" fill="#222">eval, no_grad</text>
+<text x="480.0" y="914.5" font-size="13" text-anchor="middle" fill="#222">→ ŷ, κ</text>
+<rect x="378" y="826" width="38" height="20" rx="4" fill="#222"/>
+<text x="397.0" y="841" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T10</text>
+<rect x="630" y="837" width="520" height="110" rx="8" fill="#f4f4f4" stroke="#888" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="890.0" y="869.5" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">diag_log.csv</text>
+<text x="890.0" y="887.5" font-size="13" text-anchor="middle" fill="#222">tỉ lệ vùng 1, 2, 3 và vùng tự tin đúng (ranh giới 0,95)</text>
+<text x="890.0" y="905.5" font-size="13" text-anchor="middle" fill="#222">E1, E2 tại ngưỡng đang dùng, 0,80 và 0,95; t*_oracle</text>
+<text x="890.0" y="923.5" font-size="13" text-anchor="middle" fill="#222">AUROC khi κ &lt; 0,95; precision pixel được dùng, theo lớp</text>
+<rect x="638" y="826" width="38" height="20" rx="4" fill="#222"/>
+<text x="657.0" y="841" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T13</text>
+<rect x="1190" y="837" width="340" height="110" rx="8" fill="#f4f4f4" stroke="#888" stroke-width="1.6"/>
+<text x="1360.0" y="869.5" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Lưu lại</text>
+<text x="1360.0" y="887.5" font-size="13" text-anchor="middle" fill="#222">teacher_2000 / 6000 / 10000 / 20000.pth</text>
+<text x="1360.0" y="905.5" font-size="13" text-anchor="middle" fill="#222">last.pth có cả μ, σ², t*</text>
+<text x="1360.0" y="923.5" font-size="13" text-anchor="middle" fill="#222">eval mỗi 2000 iteration (như B)</text>
+<rect x="1198" y="826" width="38" height="20" rx="4" fill="#222"/>
+<text x="1217.0" y="841" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T11</text>
+<polyline points="330,892 370,892" fill="none" stroke="#888" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="590,892 630,892" fill="none" stroke="#888" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="30" y="997" font-size="15" text-anchor="start" fill="#222" font-weight="bold">⑤ TRÌNH TỰ KIỂM VÀ CHẠY: bước trước đạt mới sang bước sau</text>
+<rect x="30" y="1017" width="270" height="115" rx="8" fill="#f4f4f4" stroke="#888" stroke-width="1.6"/>
+<text x="165.0" y="1061.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">A. Test CPU</text>
+<text x="165.0" y="1079.0" font-size="13" text-anchor="middle" fill="#222">T1 đến T13</text>
+<text x="165.0" y="1097.0" font-size="13" text-anchor="middle" fill="#222">đáp số từ file ví dụ</text>
+<rect x="340" y="1017" width="290" height="115" rx="8" fill="#f4f4f4" stroke="#888" stroke-width="1.6"/>
+<text x="485.0" y="1052.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">B. Hồi quy với B trên GPU</text>
+<text x="485.0" y="1070.0" font-size="13" text-anchor="middle" fill="#222">fixed 0,95, 300 iteration</text>
+<text x="485.0" y="1088.0" font-size="13" text-anchor="middle" fill="#222">so train_log.csv của B</text>
+<text x="485.0" y="1106.0" font-size="13" text-anchor="middle" fill="#222">L_sup ≤ 10%, frac_conf ≤ 0,02</text>
+<rect x="348" y="1006" width="38" height="20" rx="4" fill="#222"/>
+<text x="367.0" y="1021" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T12</text>
+<rect x="670" y="1017" width="270" height="115" rx="8" fill="#f4f4f4" stroke="#888" stroke-width="1.6"/>
+<text x="805.0" y="1052.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">C. Chạy thử DAWF</text>
+<text x="805.0" y="1070.0" font-size="13" text-anchor="middle" fill="#222">300 iteration</text>
+<text x="805.0" y="1088.0" font-size="13" text-anchor="middle" fill="#222">không NaN; t* rơi rồi tăng</text>
+<text x="805.0" y="1106.0" font-size="13" text-anchor="middle" fill="#222">đo s/iter, VRAM</text>
+<rect x="980" y="1017" width="260" height="115" rx="8" fill="#fff1e0" stroke="#d27a12" stroke-width="1.6"/>
+<text x="1110.0" y="1061.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">D. Train DAWF</text>
+<text x="1110.0" y="1079.0" font-size="13" text-anchor="middle" fill="#222">20.000 iteration, seed 0</text>
+<text x="1110.0" y="1097.0" font-size="13" text-anchor="middle" fill="#222">2×T4</text>
+<rect x="1280" y="1017" width="250" height="115" rx="8" fill="#fff1e0" stroke="#d27a12" stroke-width="1.6"/>
+<text x="1405.0" y="1061.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">E. Train TAU080</text>
+<text x="1405.0" y="1079.0" font-size="13" text-anchor="middle" fill="#222">20.000 iteration, seed 0</text>
+<text x="1405.0" y="1097.0" font-size="13" text-anchor="middle" fill="#222">cùng code, khác quy tắc</text>
+<polyline points="300,1074 340,1074" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="630,1074 670,1074" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="940,1074 980,1074" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="1240,1074 1280,1074" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="30" y="1158" width="1500" height="62" rx="8" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="780" y="1183" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Số chính: trung bình mIoU student ở 16k, 18k, 20k. Mốc: B = 57,93; O2 = 60,64. So DAWF − B, TAU080 − B, DAWF − TAU080.</text>
+<text x="780" y="1206" font-size="14" text-anchor="middle" fill="#222">|Δ| &gt; 1,8: khác biệt rõ   |   0,5 đến 1,8: vùng xám, cần thêm seed   |   &lt; 0,5: không khác</text>
+<rect x="30" y="1244" width="18" height="14" fill="#e8f0fb" stroke="#3b6db3"/>
+<text x="55" y="1256" font-size="13" text-anchor="start" fill="#222">có nhãn (như B)</text>
+<rect x="204.0" y="1244" width="18" height="14" fill="#e9f6ec" stroke="#3c8a4f"/>
+<text x="229.0" y="1256" font-size="13" text-anchor="start" fill="#222">không nhãn (như B)</text>
+<rect x="400.79999999999995" y="1244" width="18" height="14" fill="#fff1e0" stroke="#d27a12"/>
+<text x="425.79999999999995" y="1256" font-size="13" text-anchor="start" fill="#222">phần mới / run mới</text>
+<rect x="597.5999999999999" y="1244" width="18" height="14" fill="#f2ebfa" stroke="#7a4fb3"/>
+<text x="622.5999999999999" y="1256" font-size="13" text-anchor="start" fill="#222">loss, student (như B)</text>
+<rect x="817.1999999999999" y="1244" width="18" height="14" fill="#f4f4f4" stroke="#888"/>
+<text x="842.1999999999999" y="1256" font-size="13" text-anchor="start" fill="#222">cập nhật, chẩn đoán, kiểm tra</text>
+<text x="30" y="1279" font-size="12.5" text-anchor="start" fill="#555">Nét đứt: tín hiệu thống kê hoặc nhánh chỉ để đo. Teacher không bao giờ nhận gradient.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3MGIzNjY1Yy1jNDg5LTQwZTEtYTBkZi0yOWJkN2FhOGNhOTcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaM+IdTGNtoC1nyoJCCXlEjIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1MGQwODI4Ny1iMDc4LTQ3ODItODE2YS1lZDFhZDJkYzQyMzJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNomhcZqgXb6vf2Rvwp0jJ9HgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQXl9/aERNu4WLNjeMi/tUqx5vFM9U39EGwGAnGDk0v+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAraemP0VUwvc3nitz6RgLIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBKFwEHh1zref5IZ2AOZbnvWqFdZhRuTG9deaaIqgQN+ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GV1sZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjcwYjM2NjVjLWM0ODktNDBlMS1hMGRmLTI5YmQ3YWE4Y2E5Ny9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmM2NzY5MDY3LTY5MDMtNGZhMy04NmFiLWE0ZGE3M2I1OTEwZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBBeX39oRE27hYs2N4yL+1SrHm8Uz1Tf0QbAYCcYOTS/6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg/cwY3LqOjLSq8GrLFfk7m6wGoqvi78F2xtj9BiURyO6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg1cj7OfauDzGrZcFXMMcSWJql5eIlCcBHMQyBpn+pInB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHsPzP/tVP4bjAUuGvrdjxURI3kJaKyBYhlUDqHxpTGevNcCYnl2Awd5raLoxZDd7B/F5ij3ZHAdmu45OxRW9Ys=</c2pa:manifest></metadata></svg>

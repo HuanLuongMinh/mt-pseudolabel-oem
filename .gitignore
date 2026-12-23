@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+/pretrained/
+/exp/
+/partitions/
+*.pth
+*.zip
+.pytest_cache/
+/test_work/
+/dryrun/
