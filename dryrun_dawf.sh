@@ -146,11 +146,14 @@ PYEOF
 
 # ------------------------------------------------------------------ Save-Version path ------------------------------
 log "run_dawf.sh STAGE=check (CHECK_ITERS=50, tests skipped: already run above) -> $DRYRUN_DIR/check"
+# 50 iterations: t* has fallen to the clamp and only starts to rise (Kaggle 2026-12-23: 0.125 -> 0.161), so the mini
+# check asks for a rise > 0.01; the real step C (300 iterations) keeps 0.05. Hours are projected with the real diag
+# cadence (500), not the dry run's 10.
 FAKE_FLAGS=()
 [[ "$DRYRUN_FAKE" == 1 ]] && FAKE_FLAGS=(ALLOW_MD5_MISMATCH=1 SEARCH_ROOT="$DRYRUN_DIR/input")
 env "${FAKE_FLAGS[@]}" WORK_DIR="$DRYRUN_DIR" OUT_ROOT="$DRYRUN_DIR/exp/oem_mt" CHECK_ROOT="$DRYRUN_DIR/check" \
     LISTS_DIR="$DRYRUN_DIR/dawf_lists" RESULTS_DIR="$DRYRUN_DIR/results_dawf" RESTORE_DIR=none CHECK_ITERS=50 \
-    REGRESS_CHECKPOINTS=50 SKIP_TESTS=1 STAGE=check bash run_dawf.sh > "$DRYRUN_DIR/run_dawf_check.log" 2>&1
+    REGRESS_CHECKPOINTS=50 CHECK_C_MIN_RISE=0.01 PROJ_DIAG_EVERY=500 SKIP_TESTS=1 STAGE=check bash run_dawf.sh > "$DRYRUN_DIR/run_dawf_check.log" 2>&1
 RC=$?
 grep -E "KẾT QUẢ|check: A|t\* trajectory|s/iter" "$DRYRUN_DIR/run_dawf_check.log" | sed 's/^/       /'
 if [[ "$DRYRUN_FAKE" == 1 ]]; then

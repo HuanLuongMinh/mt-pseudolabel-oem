@@ -3,7 +3,8 @@
     python dawf_tools/probe_check.py --run <check dawf trial dir> [--iters 20000] [--n_runs 2] [--out report.json]
 
 PASS needs: no NaN / Inf in L_sup, L_u, t_star; t* has the warm-up shape of spec 4.1 (falls from 0.95 to a low value,
-then rises: min logged t* < 0.6, reached before the last row, and last t* > that min + 0.05; numbers need not match the table).
+then rises: min logged t* < 0.6, reached before the last row, and last t* > that min + MIN_RISE (default 0.05; the
+dry run's 50-iteration mini check passes a smaller --min_rise); numbers need not match the table).
 Prints s/iter (median of the trial, first 20 excluded, from trial_report.json), train VRAM per GPU, diag time, and
 the projected hours for ITERS iterations: ITERS * s_iter + n_evals * eval_s + n_diags * diag_s (per run, x n_runs).
 """
@@ -29,7 +30,7 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def check(run, iters=20000, eval_every=2000, diag_every=500, n_runs=2, session_h=11.0):
+def check(run, iters=20000, eval_every=2000, diag_every=500, n_runs=2, session_h=11.0, min_rise=0.05):
     tl = read_csv(os.path.join(run, 'train_log.csv'))
     dl = read_csv(os.path.join(run, 'diag_log.csv'))
     tr = {}
@@ -49,12 +50,12 @@ def check(run, iters=20000, eval_every=2000, diag_every=500, n_runs=2, session_h
         jmin = min(range(len(ts)), key=lambda j: ts[j][1])       # first occurrence of the minimum
         tmin = ts[jmin][1]
         shape = {'first': ts[0], 'last': ts[-1], 'min': tmin, 'argmin_iter': ts[jmin][0],
-                 'falls': tmin < 0.6, 'rises': jmin < len(ts) - 1 and last > tmin + 0.05}
+                 'falls': tmin < 0.6, 'rises': jmin < len(ts) - 1 and last > tmin + min_rise, 'min_rise': min_rise}
         if not shape['falls']:
             probs.append('t* never falls below 0.6 (min logged t* %.4f at it %d)' % (tmin, ts[jmin][0]))
         if not shape['rises']:
-            probs.append('t* does not rise after its minimum (min %.4f at it %d, last %.4f at it %d)' % (
-                tmin, ts[jmin][0], last, ts[-1][0]))
+            probs.append('t* does not rise by > %.3f after its minimum (min %.4f at it %d, last %.4f at it %d)' % (
+                min_rise, tmin, ts[jmin][0], last, ts[-1][0]))
     s_it = tr.get('s_per_iter_median')
     eval_s = tr.get('eval_time_s') or 0.0
     diag_s = sum(fnum(r.get('time_s')) for r in dl) / len(dl) if dl else 0.0
@@ -82,9 +83,10 @@ def main():
     p.add_argument('--diag_every', type=int, default=500)
     p.add_argument('--n_runs', type=int, default=2)
     p.add_argument('--session_hours', type=float, default=11.0)
+    p.add_argument('--min_rise', type=float, default=0.05)
     p.add_argument('--out', default='')
     a = p.parse_args()
-    r = check(a.run, a.iters, a.eval_every, a.diag_every, a.n_runs, a.session_hours)
+    r = check(a.run, a.iters, a.eval_every, a.diag_every, a.n_runs, a.session_hours, a.min_rise)
     print('== Step C: DAWF trial ==')
     print('  t* trajectory (it: t*): ' + ', '.join('%d: %.4f' % (it, t) for it, t in r['tstar_trajectory']))
     if r['s_per_iter_median']:

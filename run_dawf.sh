@@ -154,7 +154,7 @@ stage_check() {
         local DC="$CHECK_ROOT/${SPLIT}_s${SPLIT_SEED}/mt_dawf/it$ITERS/seed$SEED/trial"
         $PY -m mt_dawf.viz "$DC" > /dev/null 2>&1 || true
         if [[ $rc -eq 0 ]] && $PY dawf_tools/probe_check.py --run "$DC" --iters "$ITERS" --eval_every "$EVAL_EVERY_ITERS" \
-                --diag_every "$DIAG_EVERY" --out "$CHECK_ROOT/step_C.json"; then
+                --diag_every "${PROJ_DIAG_EVERY:-$DIAG_EVERY}" --min_rise "${CHECK_C_MIN_RISE:-0.05}" --out "$CHECK_ROOT/step_C.json"; then
             C=pass
         else
             log "check C: TRƯỢT (rc $rc) -> dừng, báo Huan"
